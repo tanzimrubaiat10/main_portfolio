@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Lab — Experiments in Art, Interface &amp; Motion | RT WebSpace</title>
+  <meta name="description" content="The Digital Lab by RT WebSpace: visual studies, interface experiments, motion studies, speculative concepts and hands-on creative demos you can try in the browser.">
+  <meta name="theme-color" content="#111416">
+  <meta property="og:title" content="Digital Lab — Experiments in Art, Interface &amp; Motion | RT WebSpace">
+  <meta property="og:description" content="Work shows what has been built. The Digital Lab explores what could be imagined — art, interfaces, motion and ideas you can play with.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Swap the no-js class before first paint (same pattern as the other pages). -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <!-- Digital Lab: decide before first paint whether the layered stage is used (avoids a layout jump). -->
+  <script>if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-height: 32em)').matches) document.documentElement.classList.add('dl-staged');</script>
+
+  <link rel="preload" href="Assets/Fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Assets/Fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="Assets/logos/favicon.png">
+<link rel="apple-touch-icon" href="Assets/logos/favicon.png">
+
+  <!-- 1. Shared design system, 2. Digital Lab layer on top of it. -->
+  <link rel="stylesheet" href="css/style2.css">
+  <link rel="stylesheet" href="css/lab-style.css">
+
+  <!-- Shared script first, then the experiment data, then the page logic that reads it. -->
+  <script src="js/main2.js" defer></script>
+  <script src="js/lab-data.js" defer></script>
+  <script src="js/lab.js" defer></script>
+</head>
+
+<body class="page page--lab">
+
+    <div class="intro" id="intro" aria-label="Loading page">
+    <div class="intro__curtain intro__curtain--top" aria-hidden="true"></div>
+    <div class="intro__curtain intro__curtain--bottom" aria-hidden="true"></div>
+    <div class="intro__stage">
+      <div class="intro__mark" data-intro-mark aria-hidden="true">
+        <span class="intro__mark-letters">RT <em>WebSpace</em></span>
+        <span class="intro__mark-rule"></span>
+      </div>
+      <div class="intro__progress" data-intro-progress aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER / NAVIGATION (shared markup) ============ -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="RT WebSpace, home">
+        <span class="wordmark__emblem">
+        <img src="Assets/logos/rt-seal.jpg" alt="RT WebSpace Logo"></span>
+        <span class="wordmark__text">RT <em>WebSpace</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="projects.html">Work</a></li>
+          <li><a class="nav__link" href="lab.html" aria-current="page">Digital Lab</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--line site-header__cta" href="contact.html">Start a project</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile">
+        <ol class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="index.html"><span>01</span>Home</a></li>
+          <li><a class="mobile-menu__link" href="about.html"><span>02</span>About</a></li>
+          <li><a class="mobile-menu__link" href="projects.html"><span>03</span>Work</a></li>
+          <li><a class="mobile-menu__link" href="lab.html" aria-current="page"><span>04</span>Digital Lab</a></li>
+          <li><a class="mobile-menu__link" href="contact.html"><span>05</span>Contact</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">RT WebSpace — Where creativity meets code</p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ THE THEATRE ============
+         One sticky stage; every scene below is a layer on it.
+         js/lab.js turns scroll position into --e (enter), --l (leave)
+         and --k (progress inside a scene). Without JavaScript, with reduced
+         motion or on very short screens, the scenes simply stack. -->
+    <div class="dl-theatre" data-dl-theatre>
+      <div class="dl-stage" data-dl-stage>
+
+        <!-- Persistent layer that travels between scenes -->
+        <div class="dl-backdrop" aria-hidden="true">
+          <span class="dl-backdrop__grid"></span>
+          <span class="dl-orb" data-dl-orb><span class="dl-orb__disc"></span></span>
+        </div>
+
+        <!-- ============ 00 · ENTRANCE ============ -->
+        <section class="dl-scene dl-scene--entrance" id="entrance" data-dl-scene data-name="Entrance" data-number="00" data-span="1" aria-labelledby="dl-entrance-title">
+          <div class="container dl-entrance">
+            <p class="eyebrow dl-entrance__eyebrow"><span class="eyebrow__index">Notebook</span> / Experiments in progress</p>
+
+            <h1 class="dl-entrance__title" id="dl-entrance-title" tabindex="-1">
+              <span class="dl-entrance__word dl-entrance__word--a"><span>Digital</span></span>
+              <span class="dl-entrance__word dl-entrance__word--b"><span><em>Lab.</em></span></span>
+            </h1>
+
+            <div class="dl-entrance__side">
+              <p class="dl-entrance__lede">Work shows what has been built. The Lab is where I find out what <em>could</em> be — art, interfaces, motion and ideas still being tested.</p>
+              <dl class="dl-entrance__meta">
+                <div><dt>Experiments</dt><dd data-dl-count>15</dd></div>
+                <div><dt>Environments</dt><dd>05</dd></div>
+                <div><dt>Status</dt><dd>Ongoing</dd></div>
+              </dl>
+              <button class="link-arrow dl-entrance__index" type="button" data-dl-archive-open hidden>Or browse the index <span aria-hidden="true">→</span></button>
+            </div>
+
+            <p class="dl-entrance__cue" aria-hidden="true"><span>Scroll to enter</span><i></i></p>
+
+            <!-- specimen marks -->
+            <span class="dl-mark dl-mark--tl" aria-hidden="true"></span>
+            <span class="dl-mark dl-mark--br" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <!-- ============ 01 · VISUAL PLAYGROUND ============ -->
+        <section class="dl-scene dl-scene--visual" id="visual" data-dl-scene data-name="Visual Playground" data-number="01" data-span="1.5" aria-labelledby="dl-visual-title">
+          <span class="dl-numeral" aria-hidden="true">01</span>
+          <div class="container dl-visual">
+            <header class="dl-head dl-visual__head">
+              <p class="dl-index"><span>01</span> Visual Playground</p>
+              <h2 class="dl-title" id="dl-visual-title" tabindex="-1">Art before <em>function.</em></h2>
+              <p class="dl-lede">Studies in line, letter and colour — made for no client and no brief, only to see what happens.</p>
+            </header>
+
+            <div class="dl-visual__stage">
+              <figure class="dl-art dl-art--tide" data-dl-art="v-tidelines" data-cursor="view">
+                <svg class="dl-tide" viewBox="0 0 400 500" role="img" aria-label="Twenty wavy contour lines bending around a bronze sun; where they cross the sun they turn dark.">
+                  <defs>
+                    <clipPath id="dl-sun-clip"><circle cx="252" cy="196" r="88"/></clipPath>
+                    <g id="dl-tide-lines" fill="none">
+                      <path d="M-20 50.8Q3 52.4 14 52.8Q26 53.1 38 52.6Q49 52.0 60 50.4Q72 48.7 84 46.2Q95 43.6 106 40.8Q118 37.9 130 35.4Q141 32.9 152 31.3Q164 29.6 176 29.0Q187 28.4 198 28.6Q210 28.8 222 29.6Q233 30.3 244 31.2Q256 32.1 268 33.0Q279 33.9 290 34.7Q302 35.6 314 36.7Q325 37.8 336 39.3Q348 40.8 360 42.8Q371 44.8 382 47.0Q394 49.2 406 51.1Q417 53.0 428 54.1L440 55.1"/>
+                      <path d="M-20 70.1Q3 72.7 14 74.0Q26 75.3 38 75.9Q49 76.5 60 75.9Q72 75.3 84 73.3Q95 71.4 106 68.3Q118 65.3 130 61.8Q141 58.4 152 55.2Q164 52.0 176 49.7Q187 47.3 198 46.1Q210 44.8 222 44.6Q233 44.4 244 45.0Q256 45.5 268 46.4Q279 47.4 290 48.5Q302 49.6 314 50.9Q325 52.2 336 53.9Q348 55.5 360 57.7Q371 59.8 382 62.4Q394 64.9 406 67.6Q417 70.3 428 72.6L440 74.9"/>
+                      <path d="M-20 78.7Q3 79.1 14 80.2Q26 81.4 38 82.9Q49 84.5 60 85.7Q72 86.9 84 87.3Q95 87.6 106 86.8Q118 85.9 130 84.2Q141 82.5 152 80.4Q164 78.3 176 76.5Q187 74.7 198 73.6Q210 72.6 222 72.4Q233 72.2 244 72.8Q256 73.3 268 74.1Q279 74.8 290 75.4Q302 76.0 314 76.1Q325 76.3 336 76.1Q348 76.0 360 75.9Q371 75.8 382 76.1Q394 76.5 406 77.4Q417 78.4 428 79.8L440 81.2"/>
+                      <path d="M-20 113.5Q3 113.7 14 114.2Q26 114.8 38 115.3Q49 115.9 60 115.9Q72 115.9 84 114.7Q95 113.4 106 110.7Q118 107.9 130 103.8Q141 99.7 152 94.8Q164 90.0 176 85.5Q187 81.0 198 77.7Q210 74.5 222 73.3Q233 72.0 244 72.8Q256 73.7 268 76.1Q279 78.5 290 81.7Q302 84.9 314 88.1Q325 91.3 336 94.1Q348 96.9 360 99.2Q371 101.5 382 103.6Q394 105.7 406 107.8Q417 109.9 428 112.1L440 114.2"/>
+                      <path d="M-20 123.7Q3 121.5 14 121.4Q26 121.4 38 122.3Q49 123.3 60 124.6Q72 126.0 84 126.9Q95 127.9 106 127.6Q118 127.3 130 125.5Q141 123.7 152 120.5Q164 117.4 176 113.7Q187 110.0 198 106.9Q210 103.7 222 102.1Q233 100.4 244 100.7Q256 100.9 268 102.7Q279 104.6 290 107.2Q302 109.7 314 112.1Q325 114.5 336 116.0Q348 117.6 360 118.2Q371 118.7 382 118.8Q394 118.9 406 119.0Q417 119.2 428 120.0L440 120.7"/>
+                      <path d="M-20 150.7Q3 146.3 14 144.9Q26 143.5 38 143.0Q49 142.5 60 142.8Q72 143.0 84 143.3Q95 143.7 106 143.2Q118 142.8 130 140.9Q141 139.1 152 136.0Q164 132.8 176 128.9Q187 125.0 198 121.6Q210 118.2 222 116.3Q233 114.5 244 115.0Q256 115.5 268 118.2Q279 120.8 290 124.8Q302 128.8 314 132.8Q325 136.8 336 139.8Q348 142.8 360 144.3Q371 145.7 382 145.9Q394 146.0 406 145.6Q417 145.1 428 144.8L440 144.5"/>
+                      <path class="is-bronze" d="M-20 183.0Q3 179.5 14 177.5Q26 175.5 38 173.8Q49 172.1 60 170.9Q72 169.6 84 168.3Q95 167.0 106 165.2Q118 163.3 130 160.2Q141 157.1 152 152.7Q164 148.3 176 143.2Q187 138.0 198 133.4Q210 128.7 222 125.8Q233 123.0 244 123.0Q256 123.1 268 126.1Q279 129.2 290 134.5Q302 139.8 314 146.0Q325 152.1 336 157.6Q348 163.1 360 166.9Q371 170.8 382 172.8Q394 174.8 406 175.4Q417 175.9 428 175.9L440 175.8"/>
+                      <path d="M-20 192.4Q3 191.3 14 190.7Q26 190.1 38 189.9Q49 189.7 60 190.0Q72 190.4 84 190.9Q95 191.4 106 191.5Q118 191.6 130 190.4Q141 189.1 152 186.2Q164 183.2 176 178.7Q187 174.1 198 169.0Q210 163.9 222 159.5Q233 155.2 244 152.9Q256 150.7 268 151.1Q279 151.6 290 154.4Q302 157.3 314 161.5Q325 165.7 336 169.9Q348 174.0 360 177.2Q371 180.4 382 182.1Q394 183.8 406 184.5Q417 185.1 428 185.4L440 185.6"/>
+                      <path d="M-20 226.2Q3 223.2 14 220.8Q26 218.5 38 215.8Q49 213.2 60 210.8Q72 208.4 84 206.4Q95 204.4 106 202.7Q118 200.9 130 198.9Q141 196.9 152 194.1Q164 191.3 176 187.8Q187 184.3 198 180.6Q210 176.9 222 174.2Q233 171.5 244 170.8Q256 170.1 268 172.1Q279 174.1 290 178.5Q302 182.8 314 188.7Q325 194.5 336 200.3Q348 206.1 360 210.6Q371 215.1 382 217.6Q394 220.1 406 220.6Q417 221.0 428 220.1L440 219.1"/>
+                      <path d="M-20 236.1Q3 237.3 14 237.3Q26 237.3 38 236.8Q49 236.4 60 235.8Q72 235.2 84 234.7Q95 234.1 106 233.6Q118 233.0 130 232.0Q141 231.0 152 229.0Q164 227.1 176 224.0Q187 220.9 198 217.0Q210 213.0 222 209.2Q233 205.3 244 202.5Q256 199.7 268 198.9Q279 198.1 290 199.5Q302 200.9 314 204.1Q325 207.4 336 211.4Q348 215.4 360 219.2Q371 223.1 382 225.9Q394 228.6 406 230.1Q417 231.6 428 232.1L440 232.5"/>
+                      <path d="M-20 262.7Q3 261.7 14 260.4Q26 259.1 38 257.1Q49 255.1 60 252.8Q72 250.6 84 248.5Q95 246.4 106 244.9Q118 243.3 130 242.1Q141 240.9 152 239.9Q164 238.9 176 237.7Q187 236.5 198 235.1Q210 233.7 222 232.4Q233 231.1 244 230.5Q256 229.8 268 230.4Q279 231.0 290 233.1Q302 235.1 314 238.3Q325 241.6 336 245.3Q348 249.1 360 252.5Q371 255.9 382 258.2Q394 260.5 406 261.2Q417 261.9 428 261.1L440 260.3"/>
+                      <path d="M-20 279.7Q3 279.9 14 279.5Q26 279.1 38 278.1Q49 277.1 60 275.5Q72 274.0 84 272.3Q95 270.6 106 269.1Q118 267.7 130 266.7Q141 265.7 152 265.2Q164 264.6 176 264.1Q187 263.7 198 263.2Q210 262.7 222 262.1Q233 261.5 244 261.1Q256 260.6 268 260.7Q279 260.7 290 261.5Q302 262.3 314 264.0Q325 265.6 336 267.9Q348 270.1 360 272.5Q371 274.9 382 276.8Q394 278.7 406 279.7Q417 280.6 428 280.4L440 280.2"/>
+                      <path d="M-20 300.4Q3 305.0 14 307.0Q26 308.9 38 309.8Q49 310.8 60 310.5Q72 310.2 84 308.8Q95 307.4 106 305.3Q118 303.2 130 300.8Q141 298.5 152 296.3Q164 294.0 176 292.0Q187 290.0 198 288.1Q210 286.3 222 284.6Q233 283.0 244 281.5Q256 280.1 268 279.1Q279 278.0 290 277.8Q302 277.5 314 278.2Q325 278.9 336 280.7Q348 282.5 360 285.3Q371 288.0 382 291.2Q394 294.4 406 297.4Q417 300.4 428 302.7L440 305.0"/>
+                      <path class="is-sapphire" d="M-20 326.6Q3 326.6 14 326.7Q26 326.7 38 326.1Q49 325.6 60 324.2Q72 322.9 84 320.7Q95 318.6 106 316.1Q118 313.6 130 311.3Q141 309.1 152 307.6Q164 306.1 176 305.6Q187 305.1 198 305.6Q210 306.1 222 307.3Q233 308.5 244 309.9Q256 311.3 268 312.7Q279 314.1 290 315.2Q302 316.4 314 317.5Q325 318.5 336 319.7Q348 320.8 360 322.1Q371 323.5 382 325.0Q394 326.4 406 327.7Q417 328.9 428 329.5L440 330.1"/>
+                      <path d="M-20 336.2Q3 337.9 14 339.5Q26 341.1 38 342.9Q49 344.7 60 346.0Q72 347.3 84 347.7Q95 348.1 106 347.5Q118 347.0 130 345.9Q141 344.9 152 343.7Q164 342.6 176 341.9Q187 341.2 198 341.1Q210 340.9 222 341.1Q233 341.4 244 341.6Q256 341.9 268 341.7Q279 341.6 290 340.9Q302 340.2 314 339.1Q325 338.0 336 337.0Q348 335.9 360 335.3Q371 334.7 382 335.0Q394 335.2 406 336.3Q417 337.3 428 338.8L440 340.3"/>
+                      <path d="M-20 360.4Q3 362.6 14 364.5Q26 366.5 38 368.7Q49 371.0 60 372.8Q72 374.7 84 375.5Q95 376.2 106 375.7Q118 375.2 130 373.7Q141 372.1 152 370.0Q164 367.9 176 366.0Q187 364.1 198 362.8Q210 361.5 222 361.0Q233 360.5 244 360.4Q256 360.4 268 360.4Q279 360.5 290 360.2Q302 359.9 314 359.2Q325 358.5 336 357.7Q348 356.9 360 356.4Q371 356.0 382 356.3Q394 356.7 406 358.1Q417 359.5 428 361.7L440 363.8"/>
+                      <path d="M-20 392.8Q3 390.3 14 389.6Q26 389.0 38 388.8Q49 388.7 60 388.7Q72 388.7 84 388.4Q95 388.0 106 387.0Q118 385.9 130 384.2Q141 382.6 152 380.8Q164 378.9 176 377.6Q187 376.3 198 376.1Q210 375.8 222 376.9Q233 377.9 244 380.0Q256 382.0 268 384.5Q279 387.0 290 389.1Q302 391.2 314 392.5Q325 393.7 336 394.0Q348 394.3 360 394.0Q371 393.6 382 393.0Q394 392.5 406 392.2Q417 392.0 428 392.1L440 392.3"/>
+                      <path d="M-20 403.2Q3 401.1 14 401.1Q26 401.2 38 402.4Q49 403.6 60 405.5Q72 407.5 84 409.6Q95 411.7 106 413.2Q118 414.8 130 415.3Q141 415.9 152 415.5Q164 415.2 176 414.3Q187 413.4 198 412.6Q210 411.8 222 411.5Q233 411.2 244 411.6Q256 411.9 268 412.5Q279 413.1 290 413.5Q302 413.8 314 413.5Q325 413.1 336 411.9Q348 410.7 360 408.8Q371 407.0 382 405.1Q394 403.3 406 402.1Q417 400.9 428 400.8L440 400.7"/>
+                      <path d="M-20 437.6Q3 433.2 14 431.4Q26 429.5 38 428.4Q49 427.2 60 427.0Q72 426.8 84 427.1Q95 427.5 106 427.9Q118 428.3 130 428.3Q141 428.3 152 427.8Q164 427.3 176 426.5Q187 425.8 198 425.2Q210 424.7 222 425.0Q233 425.2 244 426.5Q256 427.8 268 429.8Q279 431.9 290 434.3Q302 436.6 314 438.4Q325 440.3 336 441.1Q348 441.8 360 441.4Q371 441.0 382 439.7Q394 438.4 406 436.7Q417 435.1 428 433.8L440 432.4"/>
+                      <path d="M-20 463.2Q3 460.4 14 458.7Q26 457.0 38 455.6Q49 454.1 60 453.4Q72 452.6 84 452.4Q95 452.3 106 452.3Q118 452.4 130 452.3Q141 452.1 152 451.4Q164 450.7 176 449.4Q187 448.2 198 446.9Q210 445.6 222 444.8Q233 444.0 244 444.2Q256 444.4 268 445.8Q279 447.2 290 449.4Q302 451.6 314 454.0Q325 456.4 336 458.3Q348 460.2 360 461.1Q371 462.0 382 461.8Q394 461.6 406 460.7Q417 459.9 428 458.9L440 457.8"/>
+                    </g>
+                  </defs>
+                  <rect class="dl-tide__ground" width="400" height="500"/>
+                  <circle class="dl-tide__sun" cx="252" cy="196" r="88"/>
+                  <g class="dl-tide__drift"><use href="#dl-tide-lines" class="dl-tide__lines"/></g>
+                  <g clip-path="url(#dl-sun-clip)"><g class="dl-tide__drift"><use href="#dl-tide-lines" class="dl-tide__inked"/></g></g>
+                </svg>
+                <figcaption class="dl-art__cap"><span>Study 01</span> Tidelines, No. 1</figcaption>
+              </figure>
+
+              <figure class="dl-art dl-art--glyph" data-dl-art="v-glyph" data-cursor="view">
+                <div class="dl-glyph" role="img" aria-label="An enormous italic letter a, cropped by its frame, with a small solid bronze a beside it.">
+                  <span class="dl-glyph__big" aria-hidden="true">a</span>
+                  <span class="dl-glyph__small" aria-hidden="true">a</span>
+                  <span class="dl-glyph__rule" aria-hidden="true"></span>
+                </div>
+                <figcaption class="dl-art__cap"><span>Study 02</span> Glyph — a</figcaption>
+              </figure>
+
+              <figure class="dl-art dl-art--dusk" data-dl-art="v-dusk" data-cursor="view">
+                <div class="dl-dusk" role="img" aria-label="Horizontal bands of charcoal, graphite, bronze and ivory, crossed by one thin sapphire line, like a horizon at dusk."></div>
+                <figcaption class="dl-art__cap"><span>Study 03</span> Dusk in five tones</figcaption>
+              </figure>
+            </div>
+
+            <ul class="dl-explore-list" aria-label="Explore the visual studies">
+              <li><button type="button" class="dl-chip" data-dl-open="v-tidelines">Tidelines <span aria-hidden="true">↗</span></button></li>
+              <li><button type="button" class="dl-chip" data-dl-open="v-glyph">Glyph — a <span aria-hidden="true">↗</span></button></li>
+              <li><button type="button" class="dl-chip" data-dl-open="v-dusk">Dusk <span aria-hidden="true">↗</span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ 02 · INTERFACE PLAYGROUND ============ -->
+        <section class="dl-scene dl-scene--interface" id="interface" data-dl-scene data-name="Interface Playground" data-number="02" data-span="1.5" data-span-sm="2.4" data-steps="3" data-steps-at="md" aria-labelledby="dl-interface-title">
+          <span class="dl-numeral" aria-hidden="true">02</span>
+          <div class="container dl-interface">
+            <header class="dl-head dl-interface__head">
+              <p class="dl-index"><span>02</span> Interface Playground</p>
+              <h2 class="dl-title" id="dl-interface-title" tabindex="-1">Interfaces, <em>reconsidered.</em></h2>
+              <p class="dl-lede">Familiar parts of a website — menus, buttons, layouts — rebuilt to test how differently they could feel. Every one of them works.</p>
+            </header>
+
+            <div class="dl-steps dl-interface__demos">
+              <!-- Demo 1: orbit navigation -->
+              <article class="dl-ui dl-ui--orbit" data-dl-step="0" aria-labelledby="dl-ui-orbit-title">
+                <div class="browser dl-ui__frame">
+                  <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>orbit-navigation · experiment</span></div>
+                  <div class="dl-orbit" data-dl-orbit>
+                    <div class="dl-orbit__ring" role="group" aria-label="Orbit navigation demo — choose a destination">
+                      <button type="button" class="dl-orbit__item" style="--i:0" aria-pressed="true" data-line="Where every visit begins.">Index</button>
+                      <button type="button" class="dl-orbit__item" style="--i:1" aria-pressed="false" data-line="Process, tools and the desk.">Studio</button>
+                      <button type="button" class="dl-orbit__item" style="--i:2" aria-pressed="false" data-line="Short essays and sketches.">Notes</button>
+                      <button type="button" class="dl-orbit__item" style="--i:3" aria-pressed="false" data-line="Everything, in order.">Archive</button>
+                      <button type="button" class="dl-orbit__item" style="--i:4" aria-pressed="false" data-line="Say hello.">Contact</button>
+                    </div>
+                    <div class="dl-orbit__core" aria-live="polite">
+                      <p class="dl-orbit__here">You are at</p>
+                      <p class="dl-orbit__title" data-dl-orbit-title>Index</p>
+                      <p class="dl-orbit__line" data-dl-orbit-line>Where every visit begins.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="dl-ui__cap">
+                  <h3 class="dl-ui__title" id="dl-ui-orbit-title"><span>2.1</span> Orbit Navigation</h3>
+                  <p>Pick a destination and the whole ring turns, so where you are is always at the top.</p>
+                  <button type="button" class="dl-more" data-dl-open="i-orbit">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Demo 2: hold to confirm -->
+              <article class="dl-ui dl-ui--hold" data-dl-step="1" aria-labelledby="dl-ui-hold-title">
+                <div class="dl-ui__plate dl-holdbox">
+                  <button type="button" class="dl-hold" data-dl-hold>
+                    <span class="dl-hold__fill" aria-hidden="true"></span>
+                    <span class="dl-hold__label" data-dl-hold-label>Hold to send</span>
+                  </button>
+                  <p class="dl-holdbox__hint" data-dl-hold-hint aria-live="polite">Press and hold. Let go early to cancel.</p>
+                </div>
+                <div class="dl-ui__cap">
+                  <h3 class="dl-ui__title" id="dl-ui-hold-title"><span>2.2</span> Hold to Confirm</h3>
+                  <p>A button that asks for a moment of commitment instead of an “Are you sure?” pop-up.</p>
+                  <button type="button" class="dl-more" data-dl-open="i-hold">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Demo 3: layout morph -->
+              <article class="dl-ui dl-ui--morph" data-dl-step="2" aria-labelledby="dl-ui-morph-title">
+                <div class="dl-ui__plate dl-morph" data-dl-morph data-layout="wide">
+                  <div class="dl-morph__view" aria-hidden="true">
+                    <span class="dl-morph__b dl-morph__b--nav"></span>
+                    <span class="dl-morph__b dl-morph__b--hero"></span>
+                    <span class="dl-morph__b dl-morph__b--text"></span>
+                    <span class="dl-morph__b dl-morph__b--side"></span>
+                  </div>
+                  <div class="dl-seg" role="group" aria-label="Preview the layout at">
+                    <button type="button" aria-pressed="true" data-dl-layout="wide">Wide</button>
+                    <button type="button" aria-pressed="false" data-dl-layout="medium">Medium</button>
+                    <button type="button" aria-pressed="false" data-dl-layout="narrow">Narrow</button>
+                  </div>
+                </div>
+                <div class="dl-ui__cap">
+                  <h3 class="dl-ui__title" id="dl-ui-morph-title"><span>2.3</span> Layout Morph</h3>
+                  <p>The same content, rearranged for three screen sizes — with the movement left visible.</p>
+                  <button type="button" class="dl-more" data-dl-open="i-morph">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+            </div>
+            <div class="dl-pager" data-dl-pager aria-label="Interface demos"></div>
+          </div>
+        </section>
+
+        <!-- ============ 03 · MOTION LAB ============ -->
+        <section class="dl-scene dl-scene--motion" id="motion" data-dl-scene data-name="Motion Lab" data-number="03" data-span="1.6" data-span-sm="2.4" data-steps="3" data-steps-at="md" aria-labelledby="dl-motion-title">
+          <span class="dl-numeral" aria-hidden="true">03</span>
+          <div class="container dl-motion">
+            <header class="dl-head dl-motion__head">
+              <p class="dl-index"><span>03</span> Motion Lab</p>
+              <h2 class="dl-title" id="dl-motion-title" tabindex="-1">Motion with <em>meaning.</em></h2>
+              <p class="dl-lede">Live studies in timing, rhythm and scroll. Each one asks what a movement is trying to say.</p>
+            </header>
+
+            <div class="dl-steps dl-motion__studies">
+              <!-- Study 1: easing -->
+              <article class="dl-spec dl-spec--ease" data-dl-step="0" aria-labelledby="dl-spec-ease-title">
+                <div class="dl-spec__plate dl-ease" data-dl-art="m-easing" role="img" aria-label="Three dots moving along tracks with linear, ease-out and overshoot timing.">
+                  <div class="dl-ease__row"><span class="dl-ease__name">linear</span><span class="dl-ease__track"><i class="dl-ease__run" style="--ease: linear"><b></b></i></span></div>
+                  <div class="dl-ease__row"><span class="dl-ease__name">ease-out</span><span class="dl-ease__track"><i class="dl-ease__run" style="--ease: cubic-bezier(0.16, 1, 0.3, 1)"><b></b></i></span></div>
+                  <div class="dl-ease__row"><span class="dl-ease__name">overshoot</span><span class="dl-ease__track"><i class="dl-ease__run" style="--ease: cubic-bezier(0.34, 1.7, 0.6, 1)"><b></b></i></span></div>
+                </div>
+                <div class="dl-spec__cap">
+                  <h3 class="dl-spec__title" id="dl-spec-ease-title"><span>3.1</span> Easing Specimens</h3>
+                  <p>Same distance, same duration. Only the easing differs — and each dot gets a personality.</p>
+                  <p class="dl-spec__tag">Principle · timing is tone of voice</p>
+                  <button type="button" class="dl-more" data-dl-open="m-easing">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Study 2: scroll-drawn line -->
+              <article class="dl-spec dl-spec--drawn" data-dl-step="1" aria-labelledby="dl-spec-drawn-title">
+                <div class="dl-spec__plate dl-drawn">
+                  <svg viewBox="0 0 420 260" role="img" aria-label="A flowing bronze line that draws itself as you scroll.">
+                    <path class="dl-drawn__guide" pathLength="1" d="M18 200C70 60 120 40 150 120S190 238 236 170 290 30 330 70 372 210 402 150"/>
+                    <path class="dl-drawn__line" pathLength="1" d="M18 200C70 60 120 40 150 120S190 238 236 170 290 30 330 70 372 210 402 150"/>
+                  </svg>
+                  <span class="dl-drawn__meter" aria-hidden="true"><i></i></span>
+                </div>
+                <div class="dl-spec__cap">
+                  <h3 class="dl-spec__title" id="dl-spec-drawn-title"><span>3.2</span> Scroll-Drawn Line</h3>
+                  <p>This line is drawn by your scroll, not a timer. Scroll back and it retreats.</p>
+                  <p class="dl-spec__tag">Principle · the visitor controls time</p>
+                  <button type="button" class="dl-more" data-dl-open="m-drawn">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Study 3: ripple grid -->
+              <article class="dl-spec dl-spec--ripple" data-dl-step="2" aria-labelledby="dl-spec-ripple-title">
+                <div class="dl-spec__plate">
+                  <button type="button" class="dl-ripple" data-dl-ripple aria-label="Send a ripple across the grid">
+                    <span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span><span class="dl-ripple__cell"></span>
+                  </button>
+                </div>
+                <div class="dl-spec__cap">
+                  <h3 class="dl-spec__title" id="dl-spec-ripple-title"><span>3.3</span> Ripple Grid</h3>
+                  <p>Tap anywhere on the grid. The wave spreads from your finger, one cell at a time.</p>
+                  <p class="dl-spec__tag">Principle · delay creates cause and effect</p>
+                  <button type="button" class="dl-more" data-dl-open="m-ripple">Behind the idea <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+            </div>
+            <div class="dl-pager" data-dl-pager aria-label="Motion studies"></div>
+          </div>
+        </section>
+
+        <!-- ============ 04 · CONCEPT VAULT ============ -->
+        <section class="dl-scene dl-scene--vault" id="vault" data-dl-scene data-name="Concept Vault" data-number="04" data-span="3.3" data-steps="4" data-steps-at="all" aria-labelledby="dl-vault-title">
+          <span class="dl-numeral" aria-hidden="true">04</span>
+          <div class="container dl-vault">
+            <header class="dl-head dl-vault__head">
+              <p class="dl-index"><span>04</span> Concept Vault</p>
+              <h2 class="dl-title" id="dl-vault-title" tabindex="-1">Ideas, <em>not yet built.</em></h2>
+              <p class="dl-vault__notice"><span aria-hidden="true">◇</span> Speculative concepts — not real products.</p>
+            </header>
+
+            <div class="dl-steps dl-vault__concepts">
+              <!-- Concept 1 -->
+              <article class="dl-concept dl-concept--quiet" data-dl-step="0" aria-labelledby="dl-c1-title">
+                <div class="dl-concept__visual">
+                  <div class="dl-quiet" data-dl-quiet>
+                    <div class="dl-quiet__page" aria-hidden="true">
+                      <span class="dl-quiet__noise dl-quiet__noise--banner">SALE · 70% OFF · TODAY ONLY</span>
+                      <span class="dl-quiet__noise dl-quiet__noise--side"></span>
+                      <span class="dl-quiet__noise dl-quiet__noise--pop">Subscribe?</span>
+                      <span class="dl-quiet__noise dl-quiet__noise--ad"></span>
+                      <span class="dl-quiet__text">
+                        <b>On slowness</b>
+                        <i></i><i></i><i></i><i></i><i></i>
+                      </span>
+                    </div>
+                    <button type="button" class="dl-switch" role="switch" aria-checked="false" data-dl-quiet-switch>
+                      <span class="dl-switch__track" aria-hidden="true"><span></span></span> Quiet mode
+                    </button>
+                  </div>
+                </div>
+                <div class="dl-concept__text">
+                  <p class="dl-concept__num">Concept C—01 · Unbuilt</p>
+                  <h3 class="dl-concept__title" id="dl-c1-title">Quiet Mode</h3>
+                  <p class="dl-concept__idea">A browser setting that turns any busy website into calm, readable typography.</p>
+                  <p class="dl-concept__exp">Imagined experience: open a crowded page, flip one switch, and everything except what you came for gently dissolves.</p>
+                  <button type="button" class="dl-more" data-dl-open="c-quiet">Explore the concept <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Concept 2 -->
+              <article class="dl-concept dl-concept--brand" data-dl-step="1" aria-labelledby="dl-c2-title">
+                <div class="dl-concept__visual">
+                  <div class="dl-brand" data-dl-brand data-tone="day">
+                    <div class="dl-brand__spread" aria-hidden="true">
+                      <span class="dl-brand__aa">Aa</span>
+                      <span class="dl-brand__chips"><i></i><i></i><i></i><i></i></span>
+                      <span class="dl-brand__tone" data-dl-brand-tone>Day palette</span>
+                    </div>
+                    <label class="dl-brand__ctrl">
+                      <span>Preview the hour <output data-dl-brand-hour>12:00</output></span>
+                      <input type="range" min="0" max="23" step="1" value="12" data-dl-brand-range>
+                    </label>
+                  </div>
+                </div>
+                <div class="dl-concept__text">
+                  <p class="dl-concept__num">Concept C—02 · Unbuilt</p>
+                  <h3 class="dl-concept__title" id="dl-c2-title">Living Brand Book</h3>
+                  <p class="dl-concept__idea">Brand guidelines published as a living website, where colour and type shift with the time of day.</p>
+                  <p class="dl-concept__exp">Imagined experience: open the brand book at night and you see the evening palette, with notes on where it belongs.</p>
+                  <button type="button" class="dl-more" data-dl-open="c-brand">Explore the concept <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+              <!-- Concept 3 -->
+              <article class="dl-concept dl-concept--atlas" data-dl-step="2" aria-labelledby="dl-c3-title">
+                <div class="dl-concept__visual">
+                  <div class="dl-atlas" data-dl-atlas>
+                    <svg class="dl-atlas__map" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                      <g class="dl-atlas__lines">
+                      <path d="M144.1 108.7Q144.7 110.0 144.1 111.3Q143.6 112.5 142.3 113.6Q141.1 114.7 139.6 115.5Q138.1 116.3 136.8 117.0Q135.5 117.6 134.3 118.3Q133.2 118.9 132.0 119.6Q130.9 120.2 129.6 120.7Q128.3 121.1 126.9 121.3Q125.5 121.6 124.1 121.6Q122.7 121.7 121.4 121.7Q120.0 121.8 118.6 122.0Q117.1 122.2 115.5 122.6Q113.8 123.1 111.7 123.4Q109.7 123.7 107.6 123.6Q105.5 123.5 103.9 122.8Q102.2 122.1 101.4 120.9Q100.6 119.6 100.8 118.1Q100.9 116.6 101.7 115.2Q102.5 113.9 103.3 112.8Q104.1 111.7 104.4 110.9Q104.7 110.0 104.4 109.1Q104.1 108.3 103.5 107.3Q103.0 106.2 102.8 105.1Q102.5 103.9 102.8 102.8Q103.1 101.6 104.0 100.7Q104.9 99.7 106.1 98.9Q107.4 98.2 108.8 97.5Q110.2 96.9 111.7 96.3Q113.2 95.7 114.8 95.3Q116.5 94.8 118.2 94.7Q120.0 94.6 121.7 95.0Q123.4 95.4 124.8 96.3Q126.1 97.2 127.0 98.3Q127.9 99.5 128.5 100.5Q129.0 101.5 129.8 102.2Q130.5 102.9 131.7 103.2Q132.9 103.6 134.8 103.9Q136.6 104.3 138.6 104.9Q140.6 105.5 142.1 106.5Q143.6 107.5 144.1 108.7Z"/>
+                      <path d="M165.1 107.6Q164.7 110.0 162.9 112.2Q161.2 114.4 158.9 116.3Q156.6 118.1 154.5 119.7Q152.4 121.2 150.5 122.7Q148.6 124.1 146.7 125.5Q144.8 126.9 142.6 128.0Q140.3 129.0 137.8 129.7Q135.2 130.3 132.6 130.6Q130.0 130.9 127.5 131.2Q125.0 131.5 122.5 132.2Q120.0 132.9 117.1 134.0Q114.1 135.1 110.6 136.2Q107.0 137.3 103.0 137.6Q99.1 137.9 95.6 137.0Q92.1 136.1 90.1 133.9Q88.0 131.8 87.6 129.0Q87.2 126.2 88.1 123.5Q88.9 120.8 89.9 118.6Q90.9 116.4 91.1 114.8Q91.3 113.1 90.5 111.5Q89.7 110.0 88.4 108.2Q87.1 106.5 86.2 104.4Q85.3 102.3 85.4 100.2Q85.5 98.1 86.8 96.1Q88.0 94.2 89.9 92.5Q91.8 90.8 94.0 89.3Q96.2 87.8 98.7 86.3Q101.1 84.8 104.0 83.6Q106.8 82.4 110.0 81.7Q113.3 81.1 116.6 81.5Q120.0 81.9 122.9 83.3Q125.9 84.8 128.0 86.8Q130.1 88.8 131.6 90.6Q133.1 92.5 134.7 93.7Q136.2 94.8 138.6 95.3Q141.0 95.7 144.5 96.0Q147.9 96.2 151.8 96.9Q155.7 97.6 159.0 99.1Q162.2 100.7 163.8 102.9Q165.4 105.1 165.1 107.6Z"/>
+                      <path d="M185.8 106.4Q184.1 110.0 181.5 113.2Q178.8 116.3 176.3 119.1Q173.7 121.9 171.4 124.4Q169.1 127.0 166.6 129.4Q164.1 131.8 160.9 133.7Q157.7 135.6 153.9 136.9Q150.1 138.2 146.2 138.9Q142.2 139.7 138.6 140.5Q134.9 141.3 131.5 142.7Q128.0 144.2 124.0 146.4Q120.0 148.6 115.0 150.9Q109.9 153.2 104.1 154.4Q98.2 155.6 92.6 154.9Q86.9 154.1 82.9 151.3Q78.9 148.4 77.3 144.3Q75.7 140.2 75.9 135.9Q76.2 131.7 76.9 128.2Q77.7 124.7 77.5 122.1Q77.3 119.4 75.6 117.2Q74.0 115.0 71.6 112.5Q69.1 110.0 67.2 107.1Q65.3 104.1 64.8 100.9Q64.3 97.7 65.5 94.6Q66.6 91.5 68.8 88.7Q71.0 85.8 73.7 83.1Q76.4 80.4 79.5 77.6Q82.5 74.9 86.3 72.5Q90.0 70.0 94.7 68.5Q99.4 66.9 104.7 66.9Q110.0 66.9 115.0 68.7Q120.0 70.4 124.0 73.2Q127.9 75.9 130.8 78.6Q133.7 81.3 136.4 82.9Q139.1 84.5 142.8 84.8Q146.5 85.2 151.7 85.0Q157.0 84.9 163.1 85.3Q169.2 85.7 174.7 87.4Q180.1 89.2 183.4 92.2Q186.6 95.3 187.1 99.0Q187.6 102.7 185.8 106.4Z"/>
+                      <path d="M206.0 105.2Q203.6 110.0 201.1 114.2Q198.6 118.5 196.3 122.4Q193.9 126.3 191.1 130.0Q188.3 133.7 184.4 136.8Q180.4 139.9 175.4 142.1Q170.4 144.3 165.1 145.7Q159.8 147.2 155.0 148.7Q150.1 150.2 145.9 152.7Q141.6 155.1 136.9 158.8Q132.2 162.4 126.1 166.4Q120.0 170.4 112.3 173.1Q104.7 175.8 96.7 175.7Q88.6 175.6 82.1 172.4Q75.6 169.2 71.9 163.8Q68.2 158.4 67.1 152.6Q66.0 146.7 65.9 141.7Q65.8 136.8 64.7 133.2Q63.7 129.5 60.9 126.6Q58.1 123.7 54.2 120.6Q50.3 117.5 46.9 113.8Q43.6 110.0 42.1 105.7Q40.6 101.4 41.2 97.1Q41.8 92.7 43.8 88.5Q45.8 84.3 48.4 80.1Q51.0 75.9 54.1 71.6Q57.2 67.3 61.5 63.3Q65.7 59.2 71.6 56.2Q77.5 53.3 84.8 52.5Q92.1 51.7 99.7 53.3Q107.2 55.0 113.6 58.3Q120.0 61.6 124.9 64.9Q129.7 68.3 133.9 70.2Q138.1 72.2 143.2 72.2Q148.3 72.3 155.3 71.3Q162.3 70.4 170.7 70.1Q179.2 69.8 187.2 71.3Q195.2 72.8 200.7 76.5Q206.2 80.1 208.2 85.1Q210.2 90.1 209.3 95.3Q208.3 100.5 206.0 105.2Z"/>
+                      <path d="M227.5 104.1Q225.8 110.0 224.0 115.5Q222.2 121.0 219.6 126.2Q216.9 131.4 212.5 136.0Q208.0 140.5 201.9 143.9Q195.7 147.4 189.0 149.9Q182.3 152.4 176.4 154.9Q170.6 157.3 165.8 161.0Q161.0 164.7 156.1 170.1Q151.3 175.5 144.7 181.6Q138.1 187.7 129.0 192.4Q120.0 197.1 109.6 198.3Q99.1 199.5 89.7 196.4Q80.2 193.3 73.6 187.0Q67.1 180.6 63.7 173.2Q60.4 165.8 58.7 159.3Q56.9 152.9 54.5 148.2Q52.1 143.6 47.8 140.0Q43.4 136.5 37.8 133.0Q32.1 129.4 26.9 125.0Q21.8 120.6 18.8 115.3Q15.8 110.0 15.3 104.3Q14.8 98.7 16.0 93.0Q17.2 87.3 19.1 81.5Q20.9 75.7 23.4 69.6Q25.8 63.5 29.8 57.4Q33.8 51.4 40.5 46.6Q47.1 41.8 56.4 39.6Q65.7 37.5 76.0 38.6Q86.4 39.6 95.8 43.1Q105.2 46.6 112.6 50.5Q120.0 54.3 126.0 56.4Q132.0 58.5 138.5 58.0Q145.1 57.5 153.7 55.5Q162.4 53.4 173.1 51.8Q183.8 50.3 194.6 51.1Q205.4 51.9 213.7 55.8Q222.0 59.6 226.3 65.7Q230.5 71.7 231.2 78.5Q231.8 85.3 230.5 91.8Q229.2 98.2 227.5 104.1Z"/>
+                      <path d="M321.5 188.8Q320.9 190.0 320.3 191.1Q319.7 192.1 319.1 193.1Q318.5 194.1 317.8 195.0Q317.1 195.9 316.1 196.7Q315.1 197.5 313.9 198.0Q312.6 198.6 311.3 198.9Q309.9 199.3 308.7 199.7Q307.5 200.1 306.5 200.7Q305.4 201.3 304.2 202.2Q303.1 203.1 301.5 204.1Q300.0 205.1 298.1 205.8Q296.2 206.4 294.2 206.4Q292.2 206.4 290.5 205.6Q288.9 204.8 288.0 203.5Q287.1 202.1 286.8 200.6Q286.5 199.2 286.5 197.9Q286.4 196.7 286.2 195.8Q285.9 194.9 285.2 194.1Q284.5 193.4 283.5 192.6Q282.6 191.9 281.7 190.9Q280.9 190.0 280.5 188.9Q280.1 187.9 280.3 186.8Q280.4 185.7 280.9 184.6Q281.4 183.6 282.1 182.5Q282.8 181.5 283.5 180.4Q284.3 179.3 285.4 178.3Q286.4 177.3 287.9 176.6Q289.4 175.8 291.2 175.6Q293.0 175.4 294.9 175.8Q296.8 176.2 298.4 177.1Q300.0 177.9 301.2 178.7Q302.4 179.6 303.5 180.1Q304.5 180.5 305.8 180.6Q307.1 180.6 308.8 180.3Q310.6 180.1 312.7 180.0Q314.8 179.9 316.8 180.3Q318.8 180.7 320.2 181.6Q321.6 182.5 322.1 183.8Q322.6 185.0 322.3 186.3Q322.1 187.6 321.5 188.8Z"/>
+                      <path d="M338.4 187.9Q337.8 190.0 337.1 192.0Q336.5 193.9 335.6 195.8Q334.6 197.6 333.0 199.3Q331.4 200.9 329.2 202.1Q327.0 203.4 324.6 204.2Q322.3 205.1 320.2 206.0Q318.1 206.9 316.4 208.2Q314.6 209.5 312.9 211.5Q311.2 213.4 308.8 215.6Q306.5 217.7 303.2 219.4Q300.0 221.1 296.3 221.5Q292.6 222.0 289.2 220.9Q285.8 219.8 283.4 217.5Q281.1 215.2 279.9 212.6Q278.7 209.9 278.1 207.6Q277.5 205.3 276.6 203.7Q275.7 202.0 274.2 200.7Q272.7 199.5 270.6 198.2Q268.6 196.9 266.8 195.4Q264.9 193.8 263.8 191.9Q262.8 190.0 262.6 188.0Q262.4 186.0 262.9 183.9Q263.3 181.9 264.0 179.8Q264.6 177.7 265.5 175.6Q266.4 173.4 267.8 171.2Q269.2 169.1 271.6 167.4Q274.0 165.6 277.3 164.9Q280.6 164.1 284.3 164.5Q288.0 164.9 291.4 166.1Q294.7 167.4 297.4 168.7Q300.0 170.1 302.1 170.9Q304.3 171.6 306.6 171.4Q309.0 171.3 312.1 170.5Q315.1 169.8 319.0 169.2Q322.8 168.7 326.6 169.0Q330.5 169.3 333.5 170.6Q336.4 172.0 338.0 174.2Q339.5 176.3 339.7 178.7Q339.9 181.2 339.5 183.5Q339.0 185.8 338.4 187.9Z"/>
+                      <path d="M357.7 186.9Q357.5 190.0 356.7 193.0Q355.8 196.0 353.9 198.7Q351.9 201.5 348.8 203.6Q345.7 205.8 342.3 207.5Q338.8 209.2 335.9 210.8Q332.9 212.4 330.8 214.6Q328.6 216.8 326.7 220.0Q324.9 223.2 322.1 226.9Q319.4 230.6 315.2 233.8Q310.9 236.9 305.5 238.3Q300.0 239.6 294.5 238.6Q288.9 237.6 284.5 234.6Q280.1 231.6 277.3 227.8Q274.5 224.1 272.7 220.7Q270.9 217.3 269.0 214.8Q267.1 212.4 264.4 210.7Q261.7 208.9 258.3 207.3Q254.9 205.6 251.8 203.5Q248.6 201.4 246.5 198.7Q244.3 196.0 243.4 193.0Q242.5 190.0 242.4 186.9Q242.3 183.8 242.4 180.5Q242.5 177.3 242.9 173.8Q243.2 170.3 244.5 166.8Q245.8 163.2 248.7 160.1Q251.6 157.1 256.3 155.3Q261.1 153.5 266.8 153.5Q272.6 153.5 278.3 154.9Q283.9 156.2 288.4 158.0Q292.9 159.7 296.5 160.6Q300.0 161.4 303.5 160.9Q306.9 160.4 311.3 158.8Q315.6 157.2 321.2 155.8Q326.7 154.4 332.6 154.2Q338.5 154.0 343.4 155.5Q348.4 157.1 351.6 160.0Q354.7 163.0 356.1 166.5Q357.4 170.1 357.7 173.6Q358.0 177.2 357.9 180.5Q357.9 183.8 357.7 186.9Z"/>
+                      <path d="M379.9 185.7Q379.7 190.0 377.6 194.1Q375.6 198.1 371.8 201.6Q368.0 205.0 363.6 207.8Q359.1 210.5 355.5 213.0Q351.8 215.6 349.5 218.9Q347.3 222.1 345.7 226.8Q344.2 231.4 341.8 236.9Q339.3 242.5 334.6 247.5Q329.9 252.6 322.9 255.4Q315.9 258.2 307.9 257.7Q300.0 257.3 292.9 253.9Q285.9 250.6 280.7 245.9Q275.6 241.2 271.9 236.8Q268.2 232.4 264.8 229.2Q261.4 226.1 257.2 224.0Q253.0 221.9 248.1 220.0Q243.1 218.1 238.3 215.6Q233.5 213.0 229.9 209.7Q226.3 206.3 224.2 202.3Q222.1 198.4 220.9 194.2Q219.7 190.0 218.6 185.6Q217.6 181.1 216.7 176.3Q215.9 171.4 216.2 166.3Q216.6 161.1 219.5 156.4Q222.3 151.6 228.2 148.4Q234.1 145.2 242.1 144.3Q250.2 143.4 258.4 144.4Q266.7 145.5 273.6 147.3Q280.5 149.1 285.6 149.9Q290.8 150.7 295.4 149.6Q300.0 148.5 305.5 145.8Q310.9 143.1 318.0 140.4Q325.0 137.7 332.9 136.6Q340.9 135.4 348.2 136.8Q355.5 138.1 360.8 141.5Q366.2 145.0 369.4 149.6Q372.5 154.2 374.3 158.9Q376.0 163.7 377.3 168.2Q378.5 172.7 379.3 177.0Q380.1 181.4 379.9 185.7Z"/>
+                      <path d="M403.0 184.4Q401.4 190.0 397.2 195.0Q393.1 200.0 387.8 204.1Q382.5 208.2 378.3 211.9Q374.0 215.7 372.0 220.1Q370.0 224.6 369.5 230.7Q368.9 236.9 367.6 244.4Q366.2 252.0 361.8 259.2Q357.3 266.5 349.2 271.3Q341.1 276.0 330.7 276.7Q320.4 277.4 310.2 274.2Q300.0 271.1 291.8 265.8Q283.6 260.5 277.4 255.4Q271.2 250.2 265.8 246.5Q260.4 242.9 254.4 240.6Q248.3 238.3 241.5 236.4Q234.7 234.4 227.9 231.7Q221.2 228.9 215.8 225.0Q210.4 221.0 206.7 216.2Q202.9 211.4 200.1 206.3Q197.2 201.1 194.3 195.5Q191.4 190.0 188.5 183.8Q185.6 177.7 184.2 170.9Q182.8 164.1 184.9 157.5Q186.9 150.8 193.5 145.7Q200.1 140.7 210.3 138.3Q220.4 135.9 231.6 136.2Q242.8 136.4 252.4 137.9Q262.0 139.3 269.1 139.7Q276.2 140.2 281.9 138.3Q287.5 136.4 293.8 132.3Q300.0 128.3 308.2 123.9Q316.4 119.5 326.3 116.9Q336.1 114.4 345.9 115.0Q355.7 115.6 363.7 119.2Q371.8 122.8 377.5 128.1Q383.1 133.5 387.1 139.2Q391.1 145.0 394.3 150.6Q397.6 156.2 400.1 161.8Q402.7 167.3 403.7 173.0Q404.7 178.7 403.0 184.4Z"/>
+                      </g>
+                      <path class="dl-atlas__route" d="M40 260C110 220 120 150 190 150S300 240 380 60"/>
+                    </svg>
+                    <div class="dl-atlas__pins" role="group" aria-label="Sample memories on the map">
+                      <button type="button" class="dl-atlas__pin" style="--x:27%; --y:36%" aria-pressed="true" data-note="A voice note: rain on a tin roof.">1</button>
+                      <button type="button" class="dl-atlas__pin" style="--x:46%; --y:52%" aria-pressed="false" data-note="A photo: the bench where an idea started.">2</button>
+                      <button type="button" class="dl-atlas__pin" style="--x:72%; --y:63%" aria-pressed="false" data-note="A few lines written after a long walk.">3</button>
+                      <button type="button" class="dl-atlas__pin" style="--x:88%; --y:22%" aria-pressed="false" data-note="A song that belongs to this street.">4</button>
+                    </div>
+                    <p class="dl-atlas__note" aria-live="polite"><span>Sample memory</span> <b data-dl-atlas-note>A voice note: rain on a tin roof.</b></p>
+                  </div>
+                </div>
+                <div class="dl-concept__text">
+                  <p class="dl-concept__num">Concept C—03 · Unbuilt</p>
+                  <h3 class="dl-concept__title" id="dl-c3-title">Memory Atlas</h3>
+                  <p class="dl-concept__idea">A personal map where places hold voice notes, photos and writing — instead of ratings and reviews.</p>
+                  <p class="dl-concept__exp">Imagined experience: walking past an old café, your phone quietly shows the note you left there years ago.</p>
+                  <button type="button" class="dl-more" data-dl-open="c-atlas">Explore the concept <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+
+                        <!-- Concept 4 -->
+          <article class="dl-concept dl-concept--jarvis" data-dl-step="3" aria-labelledby="dl-c4-title">
+            <div class="dl-concept__visual">
+              <div class="dl-jarvis" data-dl-jarvis>
+                <div class="dl-jarvis__screen">
+                  <p class="dl-jarvis__status"><i class="dl-jarvis__pulse" aria-hidden="true"></i> JARVIS Core · Blueprint v0.4</p>
+                  <p class="dl-jarvis__output" data-dl-jarvis-out aria-live="polite">
+                    <strong>&gt; SYSTEM:</strong> Select a command below to preview the planned Python workflow.
+                  </p>
+                </div>
+                <div class="dl-jarvis__cmds" role="group" aria-label="JARVIS preview commands">
+                  <button type="button" class="dl-jarvis__cmd" data-dl-jarvis-cmd aria-pressed="false"
+                          data-prefix="&gt; VISION:"
+                          data-reply="A voice-first personal desktop companion designed to manage daily tasks and respond with calm context.">
+                    [ System Vision ]
+                  </button>
+                  <button type="button" class="dl-jarvis__cmd" data-dl-jarvis-cmd aria-pressed="false"
+                          data-prefix="&gt; WORKFLOW:"
+                          data-reply="Speaks a single intent—gathers notes, drafts client briefs, and waits for your confirmation before acting.">
+                    [ Automation ]
+                  </button>
+                  <button type="button" class="dl-jarvis__cmd" data-dl-jarvis-cmd aria-pressed="false"
+                          data-prefix="&gt; STATUS:"
+                          data-reply="Architecture &amp; safety rules mapped. Python runtime build queued next.">
+                    [ Status: Blueprint ]
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="dl-concept__text">
+              <p class="dl-concept__num">Concept C—04 · Unbuilt</p>
+              <h3 class="dl-concept__title" id="dl-c4-title">Personal AI Companion (JARVIS)</h3>
+              <p class="dl-concept__idea">A voice-first personal desktop companion designed to manage daily workflows and respond with calm, contextual awareness.</p>
+              <p class="dl-concept__exp">Imagined experience: you speak a single intent, and JARVIS gathers context, drafts the structure, and waits for your confirmation.</p>
+              <button type="button" class="dl-more" data-dl-open="c-jarvis">Explore the concept <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+              
+            </div>
+            <div class="dl-pager" data-dl-pager aria-label="Concepts"></div>
+          </div>
+        </section>
+
+        <!-- ============ 05 · INTERACTIVE PLAYGROUND ============ -->
+        <section class="dl-scene dl-scene--play" id="playground" data-dl-scene data-name="Interactive Playground" data-number="05" data-span="1.6" aria-labelledby="dl-play-title">
+          <span class="dl-numeral" aria-hidden="true">05</span>
+          <div class="container dl-play">
+            <header class="dl-head dl-play__head">
+              <p class="dl-index"><span>05</span> Interactive Playground</p>
+              <h2 class="dl-title" id="dl-play-title" tabindex="-1">Now it’s <em>your</em> turn.</h2>
+              <p class="dl-lede">Three small instruments. Nothing to install, nothing to sign up for — just play.</p>
+              <div class="dl-tabs" role="tablist" aria-label="Playground instruments" data-dl-tabs>
+                <button type="button" class="dl-tab" role="tab" id="dl-tab-composer" aria-controls="dl-panel-composer" aria-selected="true"><span>01</span> Composer</button>
+                <button type="button" class="dl-tab" role="tab" id="dl-tab-type" aria-controls="dl-panel-type" aria-selected="false" tabindex="-1"><span>02</span> Type Field</button>
+                <button type="button" class="dl-tab" role="tab" id="dl-tab-mirror" aria-controls="dl-panel-mirror" aria-selected="false" tabindex="-1"><span>03</span> Mirror Sketch</button>
+              </div>
+            </header>
+
+            <div class="dl-play__panels">
+              <!-- Instrument 1: composer -->
+              <div class="dl-panel" role="tabpanel" id="dl-panel-composer" aria-labelledby="dl-tab-composer" data-dl-panel="composer">
+                <div class="dl-panel__out">
+                  <svg class="dl-composer__svg" viewBox="0 0 400 400" role="img" aria-label="Your generated composition of wavy lines around a sun" data-dl-composer-svg></svg>
+                </div>
+                <form class="dl-panel__ctrl" data-dl-composer novalidate>
+                  <label class="dl-range"><span>Lines <output data-out="lines">18</output></span><input type="range" name="lines" min="6" max="36" value="18"></label>
+                  <label class="dl-range"><span>Waves <output data-out="wave">40</output></span><input type="range" name="wave" min="0" max="100" value="40"></label>
+                  <label class="dl-range"><span>Sun <output data-out="sun">50</output></span><input type="range" name="sun" min="0" max="100" value="50"></label>
+                  <fieldset class="dl-swatches">
+                    <legend>Sun colour</legend>
+                    <label><input type="radio" name="palette" value="bronze" checked><span class="dl-swatch dl-swatch--bronze"></span><span class="visually-hidden">Bronze</span></label>
+                    <label><input type="radio" name="palette" value="sapphire"><span class="dl-swatch dl-swatch--sapphire"></span><span class="visually-hidden">Sapphire</span></label>
+                    <label><input type="radio" name="palette" value="ivory"><span class="dl-swatch dl-swatch--ivory"></span><span class="visually-hidden">Ivory</span></label>
+                  </fieldset>
+                  <div class="dl-panel__btns">
+                    <button type="button" class="dl-btn" data-dl-composer-shuffle>Shuffle</button>
+                    <button type="reset" class="dl-btn dl-btn--quiet">Reset</button>
+                    <button type="button" class="dl-btn dl-btn--quiet" data-dl-composer-save>Save Artwork ↓</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Instrument 2: type field -->
+              <div class="dl-panel" role="tabpanel" id="dl-panel-type" aria-labelledby="dl-tab-type" data-dl-panel="type">
+                <div class="dl-panel__out dl-typefield" data-dl-typefield>
+                  <p class="dl-typefield__word" data-dl-type-word aria-live="polite">imagine</p>
+                  <p class="dl-typefield__hint" aria-hidden="true">Move or drag across the word</p>
+                </div>
+                <form class="dl-panel__ctrl" data-dl-type-form novalidate>
+                  <label class="dl-field"><span>Your word</span><input type="text" name="word" maxlength="10" value="imagine" autocomplete="off" spellcheck="false" data-dl-type-input></label>
+                  <label class="dl-range"><span>Focus point <output data-out="focus">50</output></span><input type="range" name="focus" min="0" max="100" value="50" data-dl-type-focus></label>
+                  <div class="dl-panel__btns">
+                    <button type="reset" class="dl-btn dl-btn--quiet">Reset</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Instrument 3: mirror sketch -->
+              <div class="dl-panel" role="tabpanel" id="dl-panel-mirror" aria-labelledby="dl-tab-mirror" data-dl-panel="mirror">
+                <div class="dl-panel__out dl-mirror">
+                  <canvas class="dl-mirror__canvas" data-dl-mirror-canvas aria-label="Drawing pad: every stroke is mirrored around the centre" role="img"></canvas>
+                  <svg class="dl-mirror__guides" viewBox="-1 -1 2 2" aria-hidden="true" data-dl-mirror-guides></svg>
+                  <p class="dl-mirror__hint" aria-hidden="true" data-dl-mirror-hint>Draw here</p>
+                </div>
+                <div class="dl-panel__ctrl">
+                  <div class="dl-seg" role="group" aria-label="Symmetry" data-dl-mirror-seg>
+                    <button type="button" aria-pressed="false" data-n="4">4</button>
+                    <button type="button" aria-pressed="true" data-n="6">6</button>
+                    <button type="button" aria-pressed="false" data-n="8">8</button>
+                    <button type="button" aria-pressed="false" data-n="12">12</button>
+                  </div>
+                  <div class="dl-panel__btns">
+                    <button type="button" class="dl-btn" data-dl-mirror-auto>Surprise me</button>
+                    <button type="button" class="dl-btn dl-btn--quiet" data-dl-mirror-clear>Clear</button>
+                    <button type="button" class="dl-btn dl-btn--quiet" data-dl-mirror-save>Save Artwork ↓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 06 · CLOSING ============ -->
+        <section class="dl-scene dl-scene--closing" id="closing" data-dl-scene data-name="Closing" data-number="06" data-span="1" aria-labelledby="dl-closing-title">
+          <div class="container dl-closing">
+            <p class="section-index">After the Lab</p>
+            <h2 class="dl-closing__title" id="dl-closing-title" tabindex="-1">
+              <span>Curiosity is where</span>
+              <span>every <em>project</em> begins.</span>
+            </h2>
+            <div class="dl-closing__side">
+              <p>The Lab is where ideas are tested. The Work page is where they become finished websites.</p>
+              <div class="dl-closing__btns">
+                <a class="btn btn--solid" href="projects.html">See the work <span aria-hidden="true">→</span></a>
+                <a class="btn btn--ghost" href="contact.html">Start a project</a>
+              </div>
+              <button class="link-arrow dl-closing__index" type="button" data-dl-archive-open hidden>Browse the experiment index <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="dl-closing__sig" aria-hidden="true">Lab</p>
+          </div>
+        </section>
+
+        <!-- Stage navigation (only shown while the stage is active) -->
+        <nav class="dl-hud" aria-label="Digital Lab environments" data-dl-hud hidden>
+          <ol class="dl-hud__list" data-dl-hud-list></ol>
+          <p class="dl-hud__now" aria-hidden="true"><span data-dl-now-num>00</span><b data-dl-now-name>Entrance</b></p>
+          <span class="dl-hud__bar" aria-hidden="true"><i data-dl-bar></i></span>
+          <button type="button" class="dl-hud__index" data-dl-archive-open>Index</button>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER (shared markup) ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="index.html"><span class="wordmark__emblem" aria-hidden="true">RT</span><span class="wordmark__text">RT <em>WebSpace</em></span></a>
+        <p>Where creativity meets code.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Work</a></li>
+          <li><a href="lab.html" aria-current="page">Digital Lab</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="site-footer__social" aria-label="Social profiles">
+        <li><a href="https://www.facebook.com/rt.webspace" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/in/rubaiat-tanzim" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/tanzimrubaiat10" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="site-footer__copy">© <span data-year>2026</span> RT WebSpace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Experiment detail ("Explore" / "Behind the idea") and the index: filled in by js/lab.js -->
+  <dialog class="dl-dialog dl-detail" aria-labelledby="dl-detail-title" data-dl-detail></dialog>
+  <dialog class="dl-dialog dl-archive" aria-labelledby="dl-archive-title" data-dl-archive></dialog>
+
+  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor__label">View</span></div>
+</body>
+</html>

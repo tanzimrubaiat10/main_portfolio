@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RT WebSpace — Where creativity meets code</title>
+  <meta name="description" content="RT WebSpace is the creative portfolio of a frontend developer, web designer and freelancer crafting expressive, accessible websites where creativity meets code.">
+  <meta name="theme-color" content="#111416">
+  <meta property="og:title" content="RT WebSpace — Where creativity meets code">
+  <meta property="og:description" content="A creative portfolio of frontend development, web design and digital experiments.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Swap the no-js class before first paint so the intro only runs when JavaScript is available. -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preload" href="Assets/Fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Assets/Fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="Assets/logos/favicon.png">
+<link rel="apple-touch-icon" href="Assets/logos/favicon.png">
+  <link rel="stylesheet" href="css/style2.css">
+  <script src="js/main2.js" defer></script>
+</head>
+
+<body class="page page--home">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ CINEMATIC INTRODUCTION (enhancement only) ============ -->
+  <div class="intro" id="intro">
+  <div class="intro__stage">
+    <!-- iPhone-style Cursive Progressive Hello -->
+    <div class="intro__hello" data-intro-hello aria-label="Hello">
+      <svg class="hello-svg" viewBox="0 0 380 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="hello-path" pathLength="100"
+          d="M 28 88 C 44 58, 66 18, 58 12 C 50 6, 32 50, 26 104 C 36 78, 58 60, 70 64 C 80 68, 72 94, 84 98 C 98 102, 120 80, 124 68 C 127 59, 114 56, 107 66 C 99 78, 106 98, 122 98 C 140 98, 166 60, 176 22 C 181 8, 169 6, 163 22 C 154 48, 150 92, 166 98 C 182 104, 210 60, 220 22 C 225 8, 213 6, 207 22 C 198 48, 194 92, 210 98 C 224 103, 242 80, 250 68 C 258 58, 274 58, 278 72 C 282 86, 268 100, 254 96 C 242 92, 244 70, 260 68 C 276 66, 298 78, 324 72" />
+      </svg>
+    </div>
+            <div class="intro__mark" data-intro-mark>
+        <span class="intro__mark-letters"><em>RT</em><br>
+        WebSpace</span>
+        <span class="intro__mark-rule"></span>
+      </div>
+      <div class="intro__progress" data-intro-progress><span></span></div>
+    </div>
+    <div class="intro__curtain intro__curtain--top"></div>
+    <div class="intro__curtain intro__curtain--bottom"></div>
+    <button class="intro__skip" type="button" data-intro-skip>Skip intro</button>
+  </div>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="wordmark" href="#top" aria-label="RT WebSpace, back to top">
+        <!-- Reserved slot for the future RTWS emblem -->
+        <span class="wordmark__emblem">
+        <img src="Assets/logos/rt-seal.jpg" alt="RT WebSpace Logo"></span>
+        <span class="wordmark__text">RT <em>WebSpace</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#top" aria-current="page">Home</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="projects.html">Work</a></li>
+          <li><a class="nav__link" href="#lab">Digital Lab</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--line site-header__cta" href="contact.html">Start a project</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile">
+        <ol class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="#top"><span>01</span>Home</a></li>
+          <li><a class="mobile-menu__link" href="#about"><span>02</span>About</a></li>
+          <li><a class="mobile-menu__link" href="projects.html"><span>03</span>Work</a></li>
+          <li><a class="mobile-menu__link" href="#lab"><span>04</span>Digital Lab</a></li>
+          <li><a class="mobile-menu__link" href="contact.html"><span>05</span>Contact</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">RT WebSpace — Where creativity meets code</p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+    <img src="Assets/Images/homepage_hero.webp" alt="" class="hero__bg-img" width="1660" height="948" fetchpriority="high" decoding="async">
+        </div>
+      <div class="hero__grid">
+
+        <aside class="hero__rail" aria-hidden="true">
+          <span>RT WebSpace</span>
+          <span class="hero__rail-line"></span>
+          <span>Vol. 01</span>
+        </aside>
+
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__index">N° 001</span> RT WebSpace — Portfolio</p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line hero__line--a" data-reveal-line>Where creativity</span>
+            <span class="hero__line hero__line--b" data-reveal-line><em>meets</em> code,</span>
+            <span class="hero__line hero__line--c" data-reveal-line>ideas become</span>
+            <span class="hero__line hero__line--d" data-reveal-line><em class="hero__accent">experiences.</em></span>
+          </h1>
+
+          <div class="hero__meta">
+            <p class="identity">
+              <span class="identity__label">Currently</span>
+              <span class="identity__value" data-identity data-roles="Frontend Developer|Web Designer|Freelancer" >Frontend Developer</span>
+            </p>
+            <p class="hero__intro">
+              I design and build expressive, accessible websites, carefully composed where art direction and clean code work as one.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--solid" href="#work">Explore My Work <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#contact">Let's Work Together</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__art" data-cursor="art">
+                    <div class="hero__frame">
+                      <img src="Assets/Images/hero_portrait.webp" alt="RT WebSpace studio portrait" class="hero__portrait" width="1125" height="1398" decoding="async">
+          </div>
+          <figcaption class="hero__caption">
+            <span>Fig. 01</span>
+            <span>Portrait study — double exposure</span>
+          </figcaption>
+        </figure>
+        <p class="hero__note hero__note--a" aria-hidden="true">(Creativity × Code)</p>
+        <p class="hero__note hero__note--b" aria-hidden="true">Independent · Freelance · Open to collaboration</p>
+      </div>
+
+      <a class="scroll-cue" href="#about">
+        <span class="scroll-cue__text">Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+        <span class="visually-hidden">to the introduction</span>
+      </a>
+    </section>
+
+    <!-- ============ PERSONAL INTRODUCTION ============ -->
+    <section class="section section--ivory about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <p class="section-index" aria-hidden="true">02 / About</p>
+
+        <h2 class="about__title" id="about-title" data-reveal>
+          <span class="about__title-small">The person behind</span>
+          <span class="about__title-big">RT <em>WebSpace</em></span>
+        </h2>
+
+        <figure class="about__portrait" data-reveal>
+          <img src="Assets/Images/about_portrait.webp" alt="Portrait of the developer behind RT WebSpace" class="about__img" width="900" height="1200" loading="lazy" decoding="async">
+        <figcaption class="about__caption">Founder, RT WebSpace</figcaption>
+
+        </figure>
+
+        <div class="about__text" data-reveal>
+          <p class="lead">
+            Hello. I'm a frontend developer, web designer and freelancer, and RT WebSpace is where my work lives.
+          </p>
+          <p>
+            I treat every website as a composition: typography, space, motion and code shaped together until the experience feels considered from the first frame to the last.
+          </p>
+          <p class="about__philosophy">
+            <span class="about__philosophy-label">The philosophy</span>
+            A website should be more than functional. It should have a point of view, and be clear, fast and kind to everyone who uses it.
+          </p>
+          <a class="link-arrow" href="about.html">More about me <span aria-hidden="true">→</span></a>
+        </div>
+
+        <p class="about__quote" aria-hidden="true">“Design is the code you can feel.”</p>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee-band" aria-label="Disciplines">
+      <p class="visually-hidden">HTML5, CSS3, JavaScript, responsive design. Design, build, explore, create, reimagine.</p>
+      <div class="marquee marquee--primary" aria-hidden="true">
+        <div class="marquee__track">
+          <span>HTML5</span><i>✳</i><span>CSS3</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Responsive Design</span><i>✳</i>
+          <span>HTML5</span><i>✳</i><span>CSS3</span><i>✳</i><span>JavaScript</span><i>✳</i><span>Responsive Design</span><i>✳</i>
+        </div>
+      </div>
+      <div class="marquee marquee--secondary" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Design</span><i>✳</i><span>Build</span><i>✳</i><span>Explore</span><i>✳</i><span>Create</span><i>✳</i><span>Reimagine</span><i>✳</i>
+          <span>Design</span><i>✳</i><span>Build</span><i>✳</i><span>Explore</span><i>✳</i><span>Create</span><i>✳</i><span>Reimagine</span><i>✳</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED WORK ============ -->
+    <section class="section section--dark work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head">
+      <div class="section-head__main">
+        <p class="section-index">03 / Featured Works</p>
+        <h2 class="section-title" id="work-title" data-reveal>Selected <em>Works.</em></h2>
+      </div>
+      <a class="work__all-link" href="projects.html">Explore All Work <span aria-hidden="true">&rarr;</span></a>
+    </header>
+
+    <div class="work__grid">
+
+      <!-- Card 01: Left Large Feature -->
+      <article class="project project--feature" data-reveal data-tilt>
+        <a class="project__link" href="projects.html?project=mayas-pet-care" data-cursor="view">
+          <div class="project__media">
+            <img src="Assets/Projects/petcare.webp" width="1080" height="683" alt="Maya's Pet Care website desktop preview" loading="lazy">
+          </div>
+                    <div class="project__info">
+            <p class="project__meta"><span>01</span> / <span>Pet Care</span></p>
+            <h3 class="project__title">Maya's Pet Care <span class="project__arrow" aria-hidden="true">&rarr;</span></h3>
+            <span class="project__btn">View Project <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </article>
+
+      <!-- Right Column Stack (Cards 02 & 03) -->
+      <div class="work__stack">
+
+        <!-- Card 02 -->
+        <article class="project project--small" data-reveal data-tilt>
+          <a class="project__link" href="projects.html?project=syds-cleaning-co" data-cursor="view">
+            <div class="project__media">
+              <img src="Assets/Projects/cleaningservice.webp" width="1069" height="606" alt="Syd's Cleaning Co. website desktop preview" loading="lazy">
+            </div>  <div class="project__info">
+              <p class="project__meta"><span>02</span> / <span>Cleaning Service</span></p>
+              <h3 class="project__title">Syd's Cleaning Co. <span class="project__arrow" aria-hidden="true">&rarr;</span></h3>
+              <span class="project__btn">View Project <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 03 -->
+        <article class="project project--wide" data-reveal data-tilt>
+          <a class="project__link" href="projects.html?project=verdant" data-cursor="view">
+            <div class="project__media">
+              <img src="Assets/Projects/landscaping-project.webp" width="1067" height="672" alt="VERDANT Landscaping website desktop preview" loading="lazy">
+            </div>
+                        <div class="project__info">
+              <p class="project__meta"><span>03</span> / <span>Landscaping</span></p>
+              <h3 class="project__title">VERDANT <span class="project__arrow" aria-hidden="true">&rarr;</span></h3>
+              <span class="project__btn">View Project <span aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="section section--ivory manifesto" aria-labelledby="manifesto-title">
+      <div class="container manifesto__grid">
+        <p class="section-index">04 / Manifesto</p>
+        <h2 class="visually-hidden" id="manifesto-title">Creative philosophy</h2>
+
+        <p class="manifesto__text" data-words>
+          A website is not a brochure. It is a place: one where creativity gives it a voice, design gives it shape, technology gives it motion, and function gives it purpose, so that every visit feels like something meant.
+        </p>
+
+            <figure class="manifesto__art" data-manifesto-orbits>
+      <svg viewBox="0 0 320 320" class="orbits" role="img" aria-label="Interactive Venn diagram of Creativity, Design, Technology, Function, and Experience">
+        <circle cx="160" cy="110" r="70" data-orbit-key="creativity" />
+        <circle cx="110" cy="190" r="70" data-orbit-key="design" />
+        <circle cx="210" cy="190" r="70" data-orbit-key="technology" />
+        <circle cx="160" cy="160" r="128" class="orbits__outer" data-orbit-key="function" />
+        <circle cx="160" cy="163" r="5" class="orbits__core" data-orbit-key="experience" />
+        <text x="160" y="72" data-orbit-key="creativity">Creativity</text>
+        <text x="74" y="228" data-orbit-key="design">Design</text>
+        <text x="246" y="228" data-orbit-key="technology">Technology</text>
+        <text x="160" y="22" data-orbit-key="function">Function</text>
+        <text x="160" y="306" data-orbit-key="experience">Experience</text>
+      </svg>
+    </figure>
+
+    <ol class="manifesto__principles" data-manifesto-principles>
+      <li data-orbit-key="creativity"><span>i.</span> Creativity</li>
+      <li data-orbit-key="design"><span>ii.</span> Design</li>
+      <li data-orbit-key="technology"><span>iii.</span> Technology</li>
+      <li data-orbit-key="function"><span>iv.</span> Functionality</li>
+      <li data-orbit-key="experience"><span>v.</span> Meaningful experience</li>
+    </ol>
+      </div>
+    </section>
+
+    <!-- ============ DIGITAL LAB ============ -->
+    <section class="section section--graphite lab" id="lab" aria-labelledby="lab-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="section-index">05 / Digital Lab</p>
+            <h2 class="section-title" id="lab-title" data-reveal>The <em>Digital Lab</em></h2>
+          </div>
+          <p class="section-head__note" data-reveal>An interactive space for creative coding, UI studies, and experimental interfaces—12 live studies and 4 concepts to explore.</p>
+        </header>
+
+        <div class="lab__grid">
+          <article class="lab-card lab-card--experiments" data-reveal>
+            <a class="lab-card__link" href="lab.html#visual">
+            <div class="lab-card__visual" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="lab-card__status">Live · 09 Studies</p>
+            <h3 class="lab-card__title">Creative Experiments</h3>
+            <p>Unusual layouts, visual interactions and creative coding concepts.</p>
+            </a>
+          </article>
+
+          <article class="lab-card lab-card--ai" data-reveal>
+            <a class="lab-card__link" href="lab.html#c-jarvis">
+            <div class="lab-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 200 120" focusable="false">
+                <g class="lab-net__lines"><path d="M20 20 L100 60 L180 30 M20 60 L100 60 L180 90 M20 100 L100 60 M100 60 L180 60"/></g>
+                <g class="lab-net__nodes"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="60" r="4"/><circle cx="20" cy="100" r="4"/><circle cx="100" cy="60" r="7"/><circle cx="180" cy="30" r="4"/><circle cx="180" cy="60" r="4"/><circle cx="180" cy="90" r="4"/></g>
+              </svg>
+            </div>
+            <p class="lab-card__status">Concept · Architecture</p>
+            <h3 class="lab-card__title">AI Explorations</h3>
+            <p>Experiments with AI tools, models and intelligent workflows.</p>
+            </a>
+          </article>
+
+          <article class="lab-card lab-card--code" data-reveal>
+            <a class="lab-card__link" href="lab.html#playground">
+            <pre class="lab-card__visual lab-card__code" aria-hidden="true"><code><b>const</b> idea = <i>'unknown'</i>;
+<b>while</b> (curious) {
+  idea = explore(idea);
+}<span class="caret"></span></code></pre>
+            <p class="lab-card__status">Interactive · 03 Tools</p>
+            <h3 class="lab-card__title">Code Playground</h3>
+            <p>Small programming experiments and interactive technical explorations.</p>
+            </a>
+          </article>
+      <div class="lab__cta-wrap" data-reveal>
+        <a class="btn btn--line lab__cta" href="lab.html">Explore Digital Lab <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    </div>
+
+    </section>
+
+    <section class="hw-section" id="how-i-work" aria-labelledby="hw-heading">
+  <div class="container">
+
+    <header class="hw-header">
+      <p class="eyebrow">06 / Client Process</p>
+      <h2 class="hw-title" id="hw-heading">
+        From first idea to <em>live launch</em>, transparent at every step.
+      </h2>
+      <p class="hw-lede">
+        Every project starts with a guided onboarding brief, a clear written agreement, and simple 50/50 milestone billing—so you always know what we’re building, when it launches, and what it costs.
+      </p>
+    </header>
+
+    <!-- 4-Step Working Framework (Accordion on Mobile, 4-Col Grid on Desktop) -->
+    <ol class="hw-steps" data-hw-accordion>
+      <li class="hw-step is-open">
+        <button type="button" class="hw-step__trigger" aria-expanded="true">
+          <span class="hw-step__num">01</span>
+          <span class="hw-step__title">Discovery &amp; Research</span>
+          <span class="hw-step__icon" aria-hidden="true"></span>
+        </button>
+        <div class="hw-step__panel">
+          <div class="hw-step__inner">
+            <p class="hw-step__desc">
+              You complete a short interactive welcome brief. I study your business, local competitors, and customers so the website speaks directly to the people you want to hire you.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="hw-step">
+        <button type="button" class="hw-step__trigger" aria-expanded="false">
+          <span class="hw-step__num">02</span>
+          <span class="hw-step__title">Custom Design &amp; Mockup</span>
+          <span class="hw-step__icon" aria-hidden="true"></span>
+        </button>
+        <div class="hw-step__panel">
+          <div class="hw-step__inner">
+            <p class="hw-step__desc">
+              Before writing full production code, I design a tailored visual mockup of your website. You review the layout, messaging, and look—and approve it before we move forward.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="hw-step">
+        <button type="button" class="hw-step__trigger" aria-expanded="false">
+          <span class="hw-step__num">03</span>
+          <span class="hw-step__title">Full Development</span>
+          <span class="hw-step__icon" aria-hidden="true"></span>
+        </button>
+        <div class="hw-step__panel">
+          <div class="hw-step__inner">
+            <p class="hw-step__desc">
+              Once you approve the mockup, I build the complete, mobile-responsive website from scratch with clean code, fast loading speeds, and smooth interactions.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="hw-step">
+        <button type="button" class="hw-step__trigger" aria-expanded="false">
+          <span class="hw-step__num">04</span>
+          <span class="hw-step__title">Review &amp; Handover</span>
+          <span class="hw-step__icon" aria-hidden="true"></span>
+        </button>
+        <div class="hw-step__panel">
+          <div class="hw-step__inner">
+            <p class="hw-step__desc">
+              You test the finished website on a live preview link. After your final approval, I hand over the complete project so you own your online presence 100%.
+            </p>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Transparency Cards (Swipe Snap Deck on Mobile + Cursor Spotlight on Desktop) -->
+    <div class="hw-terms-wrap">
+      <div class="hw-terms" data-hw-spotlight>
+        <article class="hw-card">
+          <p class="hw-card__label">01 · Milestone Billing</p>
+          <h3 class="hw-card__title">Simple 50 / 50 Payment</h3>
+          <p class="hw-card__desc">
+            Projects kick off with a <strong>50% upfront deposit</strong> alongside a signed one-page agreement and official invoice. The remaining <strong>50% balance</strong> is paid only after you approve your finished website—right before final handover.
+          </p>
+        </article>
+
+        <article class="hw-card">
+          <p class="hw-card__label">02 · Deployment &amp; Dashboard</p>
+          <h3 class="hw-card__title">Netlify / Vercel Hosting</h3>
+          <p class="hw-card__desc">
+            Host the site yourself or let me deploy it on <strong>Netlify or Vercel</strong>—giving you built-in form submissions and a management dashboard.
+          </p>
+        </article>
+
+        <article class="hw-card">
+          <p class="hw-card__label">03 · Full Ownership</p>
+          <h3 class="hw-card__title">Your Domain, Your Choice</h3>
+          <p class="hw-card__desc">
+            Your domain stays 100% in your name. Connect an existing domain straight to Netlify in minutes, let me help you register a new one, or launch right away without a custom domain until you are ready.
+          </p>
+        </article>
+      </div>
+      <p class="hw-swipe-hint" aria-hidden="true">Swipe cards to explore terms →</p>
+    </div>
+  </div>
+</section>
+
+    <!-- ============ CONTACT FINALE ============ -->
+    <section class="finale" id="contact" aria-labelledby="contact-title">
+      <div class="container finale__grid">
+        <p class="section-index">07 / Contact</p>
+        <h2 class="finale__title" id="contact-title" data-reveal>
+          <span>Have an idea</span>
+          <span><em>worth</em> building?</span>
+        </h2>
+        <div class="finale__side" data-reveal>
+          <p>Let's shape it into something people remember.</p>
+          <a class="btn btn--solid" href="contact.html">Let's Work Together <span aria-hidden="true">→</span></a>
+          <p class="finale__email">
+  <span class="finale__label">Email</span>
+  <a href="mailto:rubaiat.webspace@gmail.com?subject=Project%20Discussion%20%E2%80%94%20Paid%20Web%20Development&body=Hi%2C%20I%27d%20like%20to%20discuss%20a%20web%20development%20project.%0A%0ABusiness%20name%3A%20%0ABusiness%20type%20%2F%20Industry%3A%20%0AWhat%20I%20need%3A%20%0ABudget%20range%3A%20%0A">rubaiat.webspace@gmail.com</a>
+</p>
+        </div>
+      </div>
+      <p class="signature" aria-hidden="true">RT WebSpace</p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="#top"><span class="wordmark__emblem" aria-hidden="true">RT</span><span class="wordmark__text">RT <em>WebSpace</em></span></a>
+        <p>Where creativity meets code.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="projects.html">Work</a></li>
+          <li><a href="#lab">Digital Lab</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+              <ul class="site-footer__social" aria-label="Social profiles">
+          <li><a href="https://www.facebook.com/rt.webspace" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/rubaiat-tanzim" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/tanzimrubaiat10" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+
+      <p class="site-footer__copy">© <span data-year>2026</span> RT WebSpace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor__label">View</span></div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected Works — An Exhibition of Ideas | RT WebSpace</title>
+  <meta name="description" content="Selected works by RT WebSpace: a curated exhibition of websites and digital experiences, including Maya's Pet Care, Syd's Cleaning Co. and VERDANT.">
+  <meta name="theme-color" content="#111416">
+  <meta property="og:title" content="Selected Works — An Exhibition of Ideas | RT WebSpace">
+  <meta property="og:description" content="A collection of digital experiences, visual explorations and websites built with purpose.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Swap the no-js class before first paint (same pattern as the other pages). -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preload" href="Assets/Fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Assets/Fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="Assets/logos/favicon.png">
+<link rel="apple-touch-icon" href="Assets/logos/favicon.png">
+
+  <!-- 1. Shared design system, 2. Projects-only layer on top of it. -->
+  <link rel="stylesheet" href="css/style2.css">
+  <link rel="stylesheet" href="css/projects-style.css">
+
+  <!-- Shared script first, then the project data, then the page logic that reads it. -->
+  <script src="js/main2.js" defer></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</head>
+
+<body class="page page--projects">
+
+    <div class="intro" id="intro" aria-label="Loading page">
+    <div class="intro__curtain intro__curtain--top" aria-hidden="true"></div>
+    <div class="intro__curtain intro__curtain--bottom" aria-hidden="true"></div>
+    <div class="intro__stage">
+      <div class="intro__mark" data-intro-mark aria-hidden="true">
+        <span class="intro__mark-letters">RT <em>WebSpace</em></span>
+        <span class="intro__mark-rule"></span>
+      </div>
+      <div class="intro__progress" data-intro-progress aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER / NAVIGATION (shared markup) ============ -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="RT WebSpace, home">
+        <span class="wordmark__emblem">
+        <img src="Assets/logos/rt-seal.jpg" alt="RT WebSpace Logo"></span>
+        <span class="wordmark__text">RT <em>WebSpace</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="projects.html" aria-current="page">Work</a></li>
+          <li><a class="nav__link" href="lab.html">Digital Lab</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--line site-header__cta" href="contact.html">Start a project</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile">
+        <ol class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="index.html"><span>01</span>Home</a></li>
+          <li><a class="mobile-menu__link" href="about.html"><span>02</span>About</a></li>
+          <li><a class="mobile-menu__link" href="projects.html" aria-current="page"><span>03</span>Work</a></li>
+          <li><a class="mobile-menu__link" href="lab.html"><span>04</span>Digital Lab</a></li>
+          <li><a class="mobile-menu__link" href="contact.html"><span>05</span>Contact</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">RT WebSpace — Where creativity meets code</p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ A. OPENING ============ -->
+    <section class="pj-intro" aria-labelledby="pj-intro-title">
+      <div class="container pj-intro__grid">
+
+        <p class="eyebrow pj-intro__eyebrow"><span class="eyebrow__index">Selected Works</span> / 2026</p>
+
+        <h1 class="pj-intro__title" id="pj-intro-title">
+          <span class="pj-intro__line" data-reveal-line>An Exhibition</span>
+          <span class="pj-intro__line pj-intro__line--indent" data-reveal-line>of <em>Ideas.</em></span>
+        </h1>
+
+        <p class="pj-intro__lede" data-reveal>
+          A collection of digital experiences, visual explorations and websites built with purpose.
+        </p>
+
+        <!-- Catalogue of works: filled from js/projects-data.js -->
+        <nav class="pj-catalogue" aria-label="Works in this exhibition" data-reveal>
+          <p class="pj-catalogue__label">Catalogue</p>
+          <ol class="pj-catalogue__list" data-pj-catalogue></ol>
+        </nav>
+
+        <p class="pj-intro__count" aria-hidden="true" data-pj-total></p>
+      </div>
+    </section>
+
+    <!-- ============ B. THE EXHIBITION ============
+         Built by js/projects.js from js/projects-data.js:
+         a sticky stage on larger screens, stacked chapters on phones. -->
+    <section class="pj-exhibit" id="exhibition" aria-labelledby="pj-exhibit-title" data-pj-exhibit>
+      <h2 class="visually-hidden" id="pj-exhibit-title">The exhibition</h2>
+      <noscript>
+        <div class="container pj-noscript">
+          <p>Turn on JavaScript for the full exhibition. Meanwhile, the live websites:</p>
+          <ul>
+            <li><a href="https://pet-care-sitter-project.netlify.app" target="_blank" rel="noopener noreferrer">Maya's Pet Care</a></li>
+            <li><a href="https://cleaning-service-project.netlify.app" target="_blank" rel="noopener noreferrer">Syd's Cleaning Co.</a></li>
+            <li><a href="https://landscaping-website00.netlify.app" target="_blank" rel="noopener noreferrer">VERDANT</a></li>
+            <li><a href="https://spa-website00.netlify.app" target="_blank" rel="noopener noreferrer">LUMÉRA</a></li>
+            <li><a href="https://clothingstoremockup.netlify.app" target="_blank" rel="noopener noreferrer">NEXORA</a></li>
+            <li><a href="https://dental-website00.netlify.app" target="_blank" rel="noopener noreferrer">LUMINA Dental</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- ============ C. CLOSING (extends the shared .finale) ============ -->
+    <section class="finale pj-finale" aria-labelledby="pj-finale-title">
+      <div class="container finale__grid">
+        <p class="section-index">After the exhibition</p>
+        <h2 class="finale__title" id="pj-finale-title" data-reveal>
+          <span>Have an idea</span>
+          <span><em>worth</em> building?</span>
+        </h2>
+        <div class="finale__side" data-reveal>
+          <p>Let's turn it into something meaningful.</p>
+          <a class="btn btn--solid" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="signature" aria-hidden="true">RT WebSpace</p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (shared markup) ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="index.html"><span class="wordmark__emblem" aria-hidden="true">RT</span><span class="wordmark__text">RT <em>WebSpace</em></span></a>
+        <p>Where creativity meets code.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="site-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Work</a></li>
+          <li><a href="lab.html">Digital Lab</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="site-footer__social" aria-label="Social profiles">
+        <li><a href="https://www.facebook.com/rt.webspace" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/in/rubaiat-tanzim" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/tanzimrubaiat10" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="site-footer__copy">© <span data-year>2026</span> RT WebSpace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Project quick view: content is written in by js/projects.js -->
+  <dialog class="pj-qv" aria-labelledby="pj-qv-title" data-pj-qv></dialog>
+
+  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor__label">View</span></div>
+</body>
+</html>
