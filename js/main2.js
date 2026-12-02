@@ -194,10 +194,9 @@
     if (!el) return;
     const accents = new Set(['creativity', 'design', 'technology', 'function', 'place:']);
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', el.textContent.trim());
     el.innerHTML = words.map((w) => {
       const accent = accents.has(w.toLowerCase().replace(/[^a-z:]/g, '')) ? ' word--accent' : '';
-      return `<span class="word${accent}" aria-hidden="true">${w}</span>`;
+      return `<span class="word${accent}">${w}</span>`;
     }).join(' ');
     const spans = $$('.word', el);
     if (reduceMotion.matches) { spans.forEach((s) => s.classList.add('is-lit')); return; }
