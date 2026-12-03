@@ -480,12 +480,22 @@
       readout.textContent = note;
       readout.classList.add('is-active');
     };
+    const defaultNote = readout.textContent;
+    const clear = () => {
+      items.forEach((el) => el.classList.remove('is-active'));
+      badges.forEach((b) => b.classList.remove('is-linked'));
+      readout.textContent = defaultNote;
+      readout.classList.remove('is-active');
+    };
 
     items.forEach((li) => {
       li.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'mouse') activate(li);
       });
       li.addEventListener('click', () => activate(li));
+    });
+    card.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') clear();
     });
   });
 })();
