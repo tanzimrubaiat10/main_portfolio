@@ -1100,3 +1100,16 @@ html.dl-locked, html.dl-locked body { overflow: hidden; }
   .js .dl-entrance__word > span { transform: none; }
   .dl-dialog__panel { transform: none; }
 }
+/* ===== Digital Lab: keep the Interface scene tidy on short desktop windows ===== */
+@media (min-width: 48em) and (max-height: 47em) {
+  .dl-staged .dl-scene--interface .dl-lede,
+  .dl-staged .dl-scene--interface .dl-ui__cap p { display: none; }
+  .dl-orbit { --r: clamp(3.4rem, 11vh, 4.6rem); min-height: calc(var(--r) * 2 + 2rem); }
+  .dl-orbit__item { min-width: 4rem; min-height: 1.85rem; margin: -0.925rem 0 0 -2rem; padding-inline: 0.45rem; font-size: 0.62rem; letter-spacing: 0.08em; }
+  .dl-orbit__title { font-size: clamp(1.3rem, 2.4vh + 0.6rem, 1.65rem); }
+  .dl-orbit__line { font-size: 0.66rem; }
+  .dl-morph { gap: 0.65rem; padding: 0.75rem; }
+  .dl-morph__view { width: min(100%, 14.5rem, 26vh); }
+  .dl-morph .dl-seg button { min-height: 32px; padding-inline: 0.7rem; font-size: 0.68rem; }
+  .dl-ui--hold .dl-ui__plate, .dl-ui--morph .dl-ui__plate { min-height: 6rem; }
+}
