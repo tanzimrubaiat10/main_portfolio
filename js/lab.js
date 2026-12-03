@@ -22,7 +22,7 @@
   const data = Array.isArray(window.RTWS_LAB) ? window.RTWS_LAB : [];
   const doc = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const tallQuery = window.matchMedia('(min-height: 32em)');
+  const tallQuery = window.matchMedia('(min-height: 40em)');
   const narrowQuery = window.matchMedia('(max-width: 47.99em)');   // phones
   const mediumQuery = window.matchMedia('(max-width: 63.99em)');   // phones + tablets
   const $ = (sel, root = document) => root.querySelector(sel);
