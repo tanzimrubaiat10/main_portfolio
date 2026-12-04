@@ -1101,39 +1101,40 @@ html.dl-locked, html.dl-locked body { overflow: hidden; }
   .dl-dialog__panel { transform: none; }
 }
 
-/* ===== Digital Lab: True Proportional Balloon Scaling (600px short laptops to 100" 4K TVs) ===== */
+/* ===== Digital Lab: True Balloon Scaling (600px short laptops to 100" 4K TVs) ===== */
 @media (min-width: 48em) {
   html.dl-staged {
-    /* Scales smoothly from ~9.5px at 600px height up to 38px+ on 4K TVs with no ceiling */
-    font-size: max(9px, min(1.68vh, 1.12vw));
+    /* Scales smoothly from ~9.5px at 600px height up to 38px+ on 4K TVs */
+    font-size: max(9px, min(1.62vh, 1.1vw)) !important;
   }
 
-  /* Keep fixed px tokens from style2.css proportional inside the staged canvas */
+  /* Scale fixed-px layout spacing inside the stage */
   .dl-staged .dl-scene {
-    --header-h: 4.5rem;
+    --header-h: 4.25rem;
     --hud-h: 3rem;
-    padding-block: calc(var(--header-h) + 0.75rem) calc(var(--hud-h) + 0.75rem);
+    padding-block: calc(var(--header-h) + 0.5rem) calc(var(--hud-h) + 0.5rem) !important;
   }
 
-  /* Prevent .dl-more ("BEHIND THE IDEA") from bloating with a 44px rigid floor */
+  /* Prevent BEHIND THE IDEA buttons from forcing 44px height on short screens */
   .dl-staged .dl-more {
-    min-height: 1.75rem;
-    padding-block: 0.2rem;
+    min-height: 1.6rem !important;
+    padding-block: 0.15rem !important;
   }
 
-  /* Keep Concept Vault boxes (Quiet Mode, Brand Book, Atlas, JARVIS) flexible so controls below NEVER clip */
+  /* Unlock aspect-ratio on Concept Vault boxes so they shrink vertically with screen height */
   .dl-staged .dl-quiet__page,
   .dl-staged .dl-brand__spread,
   .dl-staged .dl-atlas__map,
   .dl-staged .dl-jarvis__screen {
-    aspect-ratio: auto;
-    height: min(23rem, 44vh);
-    max-height: 44vh;
+    aspect-ratio: unset !important;
+    height: 42vh !important;
+    max-height: 24rem !important;
+    min-height: 10rem !important;
   }
 
-  /* Keep Motion Lab 3rd column (Ripple Grid) aligned with the other two columns on short screens */
+  /* Keep Motion Lab 3rd column (Ripple Grid) from colliding with bottom HUD */
   .dl-staged .dl-scene:not([data-stepping]) .dl-spec--ripple {
-    margin-top: min(var(--space-6), 2.5vh);
+    margin-top: 1.25rem !important;
   }
 }
 
