@@ -1101,23 +1101,40 @@ html.dl-locked, html.dl-locked body { overflow: hidden; }
   .dl-dialog__panel { transform: none; }
 }
 
-/* ===== Digital Lab: the whole stage scales with the screen (like a balloon) ===== */
+/* ===== Digital Lab: True Proportional Balloon Scaling (600px short laptops to 100" 4K TVs) ===== */
 @media (min-width: 48em) {
-  html.dl-staged { font-size: clamp(10px, min(2.1vh, 1.25vw), 20px); }
-}
+  html.dl-staged {
+    /* Scales smoothly from ~9.5px at 600px height up to 38px+ on 4K TVs with no ceiling */
+    font-size: max(9px, min(1.68vh, 1.12vw));
+  }
 
-/* ===== Digital Lab: extra tidying for short desktop windows ===== */
-@media (min-width: 48em) and (max-height: 47em) {
-  .dl-staged .dl-scene--interface .dl-lede,
-  .dl-staged .dl-scene--interface .dl-ui__cap p { display: none; }
-  .dl-orbit { --r: clamp(3.4rem, 11vh, 4.6rem); min-height: calc(var(--r) * 2 + 2rem); }
-  .dl-orbit__item { min-width: 4rem; min-height: 1.85rem; margin: -0.925rem 0 0 -2rem; padding-inline: 0.45rem; font-size: 0.62rem; letter-spacing: 0.08em; }
-  .dl-orbit__title { font-size: clamp(1.3rem, 2.4vh + 0.6rem, 1.65rem); }
-  .dl-orbit__line { display: none; }
-  .dl-morph { gap: 0.65rem; padding: 0.75rem; }
-  .dl-morph__view { width: min(100%, 14.5rem, 26vh); }
-  .dl-morph .dl-seg button { min-height: 32px; padding-inline: 0.7rem; font-size: 0.68rem; }
-  .dl-ui--hold .dl-ui__plate, .dl-ui--morph .dl-ui__plate { min-height: 6rem; }
+  /* Keep fixed px tokens from style2.css proportional inside the staged canvas */
+  .dl-staged .dl-scene {
+    --header-h: 4.5rem;
+    --hud-h: 3rem;
+    padding-block: calc(var(--header-h) + 0.75rem) calc(var(--hud-h) + 0.75rem);
+  }
+
+  /* Prevent .dl-more ("BEHIND THE IDEA") from bloating with a 44px rigid floor */
+  .dl-staged .dl-more {
+    min-height: 1.75rem;
+    padding-block: 0.2rem;
+  }
+
+  /* Keep Concept Vault boxes (Quiet Mode, Brand Book, Atlas, JARVIS) flexible so controls below NEVER clip */
+  .dl-staged .dl-quiet__page,
+  .dl-staged .dl-brand__spread,
+  .dl-staged .dl-atlas__map,
+  .dl-staged .dl-jarvis__screen {
+    aspect-ratio: auto;
+    height: min(23rem, 44vh);
+    max-height: 44vh;
+  }
+
+  /* Keep Motion Lab 3rd column (Ripple Grid) aligned with the other two columns on short screens */
+  .dl-staged .dl-scene:not([data-stepping]) .dl-spec--ripple {
+    margin-top: min(var(--space-6), 2.5vh);
+  }
 }
 
 /* ===== Hold-to-confirm: draw the fill with clip-path (no transform artefacts) ===== */
