@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rt-webspace.netlify.app/sitemap.xml
+Sitemap: https://rt-webspace.vercel.app/sitemap.xml
