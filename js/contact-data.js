@@ -32,7 +32,7 @@
       // CONFIG: FORMSUBMIT-RETURN-URL — replace the empty placeholder after deployment
       // with the complete HTTPS address of contact.html on this site's own origin.
       // No preview address, old portfolio domain or automatic fallback is used.
-      returnUrl: 'https://rt-webspace.netlify.app/contact.html',
+      returnUrl: 'https://rt-webspace.vercel.app/contact.html',
       // Native POST and enabled reCAPTCHA are required for FormSubmit autoresponse.
       clientAcknowledgment: true,
       // Typical reply time shown to clients. Leave null until you are sure of it.
